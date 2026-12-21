@@ -123,19 +123,19 @@ const buildWeeklyInsights = (sessions = [], moods = [], now = new Date()) => {
 
   let topMoodForFocus = byMood[0] || null;
   let recommendation =
-    "Log both focus sessions and daily moods to unlock mood-to-focus insights.";
+    "Log a few more days to unlock mood-to-focus insights.";
 
-  if (topMoodForFocus && totalFocusMinutes > 0) {
+  if (activeDays >= 3 && topMoodForFocus && totalFocusMinutes > 0) {
     recommendation = `You focused an average of ${topMoodForFocus.avgFocusMinutes} min/day when feeling ${topMoodForFocus.mood} — ${
       topMoodForFocus.mood === "Stressed" || topMoodForFocus.mood === "Sad"
         ? "try pairing tough days with the 4-7-8 breathing guide and shorter 15-min sprints."
         : "protect the routines that help you reach this state before deep work."
     }`;
-  } else if (totalFocusMinutes > 0) {
-    recommendation = `You logged ${totalFocusMinutes} focus minutes this week across ${activeDays} day(s). Add mood check-ins to see how mood impacts output.`;
+  } else if (activeDays > 0 && activeDays < 3) {
+    recommendation = `You have ${activeDays} active day(s) logged so far — log a few more days to unlock personalized mood-to-focus insights.`;
   } else if (allMoodScores.length > 0) {
     recommendation =
-      "You tracked your mood this week — run a Pomodoro session to start seeing focus-vs-mood correlations.";
+      "You tracked your mood this week — log a few focus sessions across 3+ days to unlock insights.";
   }
 
   return {

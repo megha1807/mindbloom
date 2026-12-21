@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar({ token, handleLogout }) {
@@ -12,22 +12,30 @@ function Navbar({ token, handleLogout }) {
 
   return (
     <nav className="navbar glass-navbar">
-      <h2 className="logo">🌱 MindBloom</h2>
+      <Link to="/" className="logo">🌱 MindBloom</Link>
 
       <div className="nav-links">
-        <Link to="/" className="nav-link">Home</Link>
+        <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+          Home
+        </NavLink>
 
         {token ? (
           <>
-            <Link to="/dashboard" className="nav-link">Dashboard</Link>
-            <Link to="/features" className="nav-link">Tools</Link>
+            <NavLink to="/dashboard" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+              Dashboard
+            </NavLink>
+            <NavLink to="/features" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+              Tools
+            </NavLink>
             <button className="logout-btn" onClick={handleLogoutClick}>
               Logout
             </button>
           </>
         ) : (
           <>
-            <Link to="/login" className="nav-link">Login</Link>
+            <NavLink to="/login" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+              Login
+            </NavLink>
             <Link to="/register" className="register-btn">
               Register
             </Link>

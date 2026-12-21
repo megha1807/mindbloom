@@ -7,9 +7,21 @@
 }
 
 .planner-card {
-  padding: 36px;
+  padding: 40px;
   width: 100%;
-  max-width: 620px;
+  max-width: 680px;
+}
+
+.tool-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.tool-title svg {
+  color: var(--accent);
 }
 
 .planner-card h2 {

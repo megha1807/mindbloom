@@ -140,6 +140,8 @@ function Dashboard() {
                     stroke="#6b8074"
                     fontSize={11}
                     tickLine={false}
+                    allowDecimals={false}
+                    domain={[0, "dataMax + 20"]}
                   />
                   <YAxis
                     yAxisId="right"
@@ -177,7 +179,7 @@ function Dashboard() {
 
             <div className="chart-card glass-panel">
               <h3>Avg Focus Minutes by Mood</h3>
-              {insights.byMood.length > 0 ? (
+              {insights.summary.activeDays >= 3 && insights.byMood.length > 0 ? (
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart
                     data={insights.byMood}
@@ -197,6 +199,8 @@ function Dashboard() {
                       stroke="#6b8074"
                       fontSize={11}
                       tickLine={false}
+                      allowDecimals={false}
+                      domain={[0, "dataMax + 20"]}
                     />
                     <Tooltip
                       contentStyle={tooltipStyle}
@@ -212,8 +216,8 @@ function Dashboard() {
                 </ResponsiveContainer>
               ) : (
                 <p className="insight-empty">
-                  Log moods alongside focus sessions to see how each mood
-                  correlates with your study output.
+                  Log a few more days of moods and focus sessions (3+ active days)
+                  to unlock your mood-to-focus correlation chart.
                 </p>
               )}
             </div>
@@ -243,6 +247,8 @@ function Dashboard() {
               stroke="#6b8074"
               fontSize={11}
               tickLine={false}
+              allowDecimals={false}
+              domain={[0, "dataMax + 1"]}
             />
             <Tooltip
               contentStyle={tooltipStyle}

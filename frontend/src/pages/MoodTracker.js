@@ -174,7 +174,7 @@ function MoodTracker() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <XAxis dataKey="mood" stroke="#6b8074" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#6b8074" fontSize={11} tickLine={false} />
+                  <YAxis stroke="#6b8074" fontSize={11} tickLine={false} allowDecimals={false} />
                   <Tooltip
                     contentStyle={{
                       background: "#ffffff",

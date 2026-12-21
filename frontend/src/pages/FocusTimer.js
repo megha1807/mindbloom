@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { FiClock } from "react-icons/fi";
 import axios from "../api";
 import "./FocusTimer.css";
 
@@ -195,13 +196,17 @@ function FocusTimer() {
     ambientAudioRef.current.pause();
   };
 
-  // Circle Progress (Radius=60, Circumference=377)
-  const progress = ((totalTime - timeLeft) / totalTime) * 377;
+  // Circle Progress (Radius=88, Circumference=553)
+  const RING_RADIUS = 88;
+  const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+  const progress = ((totalTime - timeLeft) / totalTime) * RING_CIRCUMFERENCE;
 
   return (
     <div className="timer-container">
       <div className="timer-card glass-panel">
-        <h2>⏳ Focus Timer</h2>
+        <h2 className="tool-title">
+          <FiClock aria-hidden="true" /> Focus Timer
+        </h2>
         <p className="timer-sub">Gently drift into deep work sessions</p>
 
         {/* Mode Buttons */}
@@ -242,32 +247,32 @@ function FocusTimer() {
 
         {/* Circular Timer */}
         <div className="circle-wrapper">
-          <svg width="160" height="160" viewBox="0 0 160 160">
+          <svg width="210" height="210" viewBox="0 0 210 210">
             <circle
-              cx="80"
-              cy="80"
-              r="60"
-              stroke="rgba(255,255,255,0.05)"
-              strokeWidth="8"
+              cx="105"
+              cy="105"
+              r={RING_RADIUS}
+              stroke="rgba(91, 138, 110, 0.16)"
+              strokeWidth="12"
               fill="none"
             />
             <circle
-              cx="80"
-              cy="80"
-              r="60"
-              stroke="url(#timer-grad)"
-              strokeWidth="8"
+              cx="105"
+              cy="105"
+              r={RING_RADIUS}
+              stroke="url(#sage-timer-grad)"
+              strokeWidth="12"
               fill="none"
-              strokeDasharray="377"
-              strokeDashoffset={377 - progress}
+              strokeDasharray={RING_CIRCUMFERENCE}
+              strokeDashoffset={RING_CIRCUMFERENCE - progress}
               strokeLinecap="round"
-              transform="rotate(-90 80 80)"
+              transform="rotate(-90 105 105)"
               style={{ transition: "stroke-dashoffset 0.5s ease" }}
             />
             <defs>
-              <linearGradient id="timer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#6366f1" />
-                <stop offset="100%" stopColor="#ec4899" />
+              <linearGradient id="sage-timer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#6fa182" />
+                <stop offset="100%" stopColor="#3f6b53" />
               </linearGradient>
             </defs>
           </svg>

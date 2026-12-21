@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { FiBookOpen, FiTrash2, FiCheck } from "react-icons/fi";
 import axios from "../api";
 import "./StudyPlanner.css";
 
@@ -55,19 +56,29 @@ function StudyPlanner() {
     }
   };
 
-  const getSubjectColor = (subj) => {
+  const getSubjectStyle = (subj) => {
     const s = subj.toLowerCase().trim();
-    if (s.includes("math") || s.includes("calc")) return "#6366f1"; // indigo
-    if (s.includes("science") || s.includes("physics") || s.includes("chem")) return "#10b981"; // green
-    if (s.includes("code") || s.includes("cs") || s.includes("prog")) return "#ec4899"; // pink
-    if (s.includes("english") || s.includes("write") || s.includes("lit")) return "#f59e0b"; // yellow
-    return "#8b5cf6"; // purple (default)
+    if (s.includes("code") || s.includes("cs") || s.includes("prog")) {
+      return { backgroundColor: "#eef3e8", color: "#3f6b53" }; // sage
+    }
+    if (s.includes("math") || s.includes("calc")) {
+      return { backgroundColor: "#e3ece0", color: "#2d523e" }; // deep sage
+    }
+    if (s.includes("psych") || s.includes("english") || s.includes("write") || s.includes("lit")) {
+      return { backgroundColor: "#fbe9dc", color: "#a55833" }; // warm peach
+    }
+    if (s.includes("science") || s.includes("physics") || s.includes("chem")) {
+      return { backgroundColor: "#e6f0e6", color: "#3d6a4c" }; // moss
+    }
+    return { backgroundColor: "#f3ece0", color: "#6b5d47" }; // warm sand
   };
 
   return (
     <div className="planner-container">
       <div className="planner-card glass-panel">
-        <h2>📚 Study Planner</h2>
+        <h2 className="tool-title">
+          <FiBookOpen aria-hidden="true" /> Study Planner
+        </h2>
         <p className="planner-sub">Map your daily study goals and checklist</p>
 
         <form onSubmit={addTask} className="task-form">
@@ -78,7 +89,6 @@ function StudyPlanner() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
-              style={{ background: "rgba(0,0,0,0.2)" }}
             />
           </div>
 
@@ -88,7 +98,6 @@ function StudyPlanner() {
               placeholder="Subject (e.g., Math, Science)"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              style={{ background: "rgba(0,0,0,0.2)" }}
             />
           </div>
 
@@ -109,25 +118,26 @@ function StudyPlanner() {
               onClick={() => toggleTask(task._id)}
             >
               <div className="task-checkbox">
-                {task.completed ? "✔" : ""}
+                {task.completed ? <FiCheck size={14} /> : ""}
               </div>
 
               <div className="task-details">
                 <h4>{task.title}</h4>
-                <span 
+                <span
                   className="subject-badge"
-                  style={{ backgroundColor: `${getSubjectColor(task.subject || "General")}20`, color: getSubjectColor(task.subject || "General") }}
+                  style={getSubjectStyle(task.subject || "General")}
                 >
                   {task.subject || "General"}
                 </span>
               </div>
 
-              <button 
+              <button
                 className="task-delete-btn"
                 onClick={(e) => deleteTask(e, task._id)}
                 title="Delete Task"
+                aria-label="Delete Task"
               >
-                🗑
+                <FiTrash2 size={16} />
               </button>
             </div>
           ))}

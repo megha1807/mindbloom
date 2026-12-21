@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { FiTarget } from "react-icons/fi";
 import axios from "../api";
 import "./GoalTracker.css";
 
@@ -60,7 +61,9 @@ function GoalTracker() {
   return (
     <div className="goal-container">
       <div className="goal-card">
-        <h2>🎯 Goal Tracker</h2>
+        <h2 className="tool-title">
+          <FiTarget aria-hidden="true" /> Goal Tracker
+        </h2>
 
         <input
           placeholder="Goal Name"
@@ -106,16 +109,18 @@ function GoalTracker() {
                     ></div>
                   </div>
 
-                  <p>
-                    {sessionCount} / {goal.target} Sessions
-                  </p>
+                  <div className="goal-footer">
+                    <p>
+                      {sessionCount} / {goal.target} Sessions
+                    </p>
 
-                  <button
-                    className="delete-btn"
-                    onClick={() => deleteGoal(goal._id)}
-                  >
-                    Delete
-                  </button>
+                    <button
+                      className="delete-link-btn"
+                      onClick={() => deleteGoal(goal._id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
               );
             })
