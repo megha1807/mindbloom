@@ -1,11 +1,12 @@
 const express = require("express");
 const router = express.Router();
 const verifyToken = require("../middleware/authMiddleware");
+const { validateFocusSession } = require("../middleware/validate");
 const FocusSession = require("../models/FocusSession");
 const mongoose = require("mongoose");
 
 // Save session
-router.post("/", verifyToken, async (req, res) => {
+router.post("/", verifyToken, validateFocusSession, async (req, res) => {
   try {
     const { type, duration, taskId } = req.body;
 

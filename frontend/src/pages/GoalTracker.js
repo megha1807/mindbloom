@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../api";
 import "./GoalTracker.css";
 
 function GoalTracker() {
@@ -8,8 +8,6 @@ function GoalTracker() {
   const [target, setTarget] = useState("");
   const [sessionCount, setSessionCount] = useState(0);
 
-  const token = localStorage.getItem("token");
-
   useEffect(() => {
     fetchGoals();
     fetchSessionCount();
@@ -17,9 +15,7 @@ function GoalTracker() {
 
   const fetchGoals = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/goals", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await axios.get("/goals");
       setGoals(res.data);
     } catch (err) {
       console.error("Error fetching goals", err);
@@ -32,9 +28,7 @@ function GoalTracker() {
 
   const fetchSessionCount = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/focus/count", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await axios.get("/focus/count");
       setSessionCount(res.data.count);
     } catch (err) {
       console.error("Error fetching focus count", err);
@@ -45,11 +39,7 @@ function GoalTracker() {
     if (!name || !target) return;
 
     try {
-      await axios.post(
-        "http://localhost:5000/api/goals",
-        { name, target },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await axios.post("/goals", { name, target: Number(target) });
       setName("");
       setTarget("");
       fetchGoals();
@@ -60,9 +50,7 @@ function GoalTracker() {
 
   const deleteGoal = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/goals/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await axios.delete(`/goals/${id}`);
       fetchGoals();
     } catch (err) {
       console.error("Error deleting goal", err);

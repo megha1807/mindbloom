@@ -2,9 +2,10 @@ const express = require("express");
 const router = express.Router();
 const Mood = require("../models/Mood");
 const verifyToken = require("../middleware/authMiddleware");
+const { validateMood } = require("../middleware/validate");
 
 // Add mood
-router.post("/", verifyToken, async (req, res) => {
+router.post("/", verifyToken, validateMood, async (req, res) => {
   try {
     const { mood, note } = req.body;
 

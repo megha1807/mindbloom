@@ -1,10 +1,11 @@
 const express = require("express");
 const router = express.Router();
 const verifyToken = require("../middleware/authMiddleware");
+const { validateGoal } = require("../middleware/validate");
 const Goal = require("../models/Goal");
 
 // Create Goal
-router.post("/", verifyToken, async (req, res) => {
+router.post("/", verifyToken, validateGoal, async (req, res) => {
   try {
     const { name, target } = req.body;
 
@@ -33,7 +34,13 @@ router.get("/", verifyToken, async (req, res) => {
 
 router.delete("/:id", verifyToken, async (req, res) => {
   try {
-    await Goal.findByIdAndDelete(req.params.id);
+    const goal = await Goal.findOneAndDelete({
+      _id: req.params.id,
+      user: req.userId,
+    });
+    if (!goal) {
+      return res.status(404).json({ message: "Goal not found" });
+    }
     res.json({ message: "Goal deleted" });
   } catch (err) {
     res.status(500).json({ message: "Error deleting goal" });

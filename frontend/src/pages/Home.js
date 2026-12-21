@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../api";
 import LandingPage from "./LandingPage";
 import AppHome from "./AppHome";
 
@@ -20,14 +20,7 @@ function Home() {
       try {
         setLoading(true);
 
-        const res = await axios.get(
-          "http://localhost:5000/api/stats",
-          {
-           headers: {
-  Authorization: `Bearer ${token}`,
-}
-          }
-        );
+        const res = await axios.get("/stats");
 
         setStats(res.data);
       } catch (err) {

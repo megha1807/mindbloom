@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import ServerWakeBanner from "./components/ServerWakeBanner";
 
 import Home from "./pages/Home";
 import Features from "./pages/Features";
@@ -32,6 +33,7 @@ function App() {
   return (
     <Router>
       <Navbar token={token} handleLogout={logoutUser} />
+      <ServerWakeBanner />
       <Routes>
         <Route path="/" element={<Home token={token} />} />
         <Route 

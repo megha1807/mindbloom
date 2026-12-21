@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import axios from "axios";
+import axios from "../api";
 import "./FocusTimer.css";
 
 const SOUNDSCAPES = [
@@ -40,9 +40,7 @@ function FocusTimer() {
   useEffect(() => {
     const fetchTasks = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/study", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await axios.get("/study");
         setTasks(res.data.filter((t) => !t.completed));
       } catch (err) {
         console.error("Error fetching tasks for FocusTimer", err);
@@ -80,22 +78,62 @@ function FocusTimer() {
     audio.play();
   };
 
-  // Save session to backend
-  const saveSession = async (type, duration) => {
-    try {
-      await axios.post(
-        "http://localhost:5000/api/focus",
-        {
-          type,
-          duration,
-          taskId: selectedTaskId || null,
-        },
-        {
-          headers: { Authorization: `Bearer ${token}` },
+  const OFFLINE_QUEUE_KEY = "mindbloom_offline_sessions";
+
+  // Flush any sessions completed while offline once the browser is back online
+  useEffect(() => {
+    const flushOfflineSessions = async () => {
+      if (!navigator.onLine || !token) return;
+      let queued = [];
+      try {
+        queued = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
+      } catch {
+        return;
+      }
+      if (!Array.isArray(queued) || queued.length === 0) return;
+
+      const remaining = [];
+      for (const item of queued) {
+        try {
+          await axios.post("/focus", item);
+        } catch {
+          remaining.push(item);
         }
-      );
+      }
+      if (remaining.length > 0) {
+        localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(remaining));
+      } else {
+        localStorage.removeItem(OFFLINE_QUEUE_KEY);
+      }
+    };
+
+    flushOfflineSessions();
+    window.addEventListener("online", flushOfflineSessions);
+    return () => window.removeEventListener("online", flushOfflineSessions);
+  }, [token]);
+
+  // Save session to backend (or queue locally when offline)
+  const saveSession = async (type, duration) => {
+    const payload = {
+      type,
+      duration,
+      taskId: selectedTaskId || null,
+    };
+
+    if (!navigator.onLine) {
+      const queued = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
+      queued.push(payload);
+      localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(queued));
+      return;
+    }
+
+    try {
+      await axios.post("/focus", payload);
     } catch (err) {
-      console.error("Error saving session");
+      console.error("Error saving session; queuing offline", err);
+      const queued = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || "[]");
+      queued.push(payload);
+      localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(queued));
     }
   };
 

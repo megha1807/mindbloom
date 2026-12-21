@@ -2,9 +2,10 @@ const express = require("express");
 const router = express.Router();
 const StudyTask = require("../models/StudyTask");
 const verifyToken = require("../middleware/authMiddleware");
+const { validateStudyTask } = require("../middleware/validate");
 
 // Add Task
-router.post("/", verifyToken, async (req, res) => {
+router.post("/", verifyToken, validateStudyTask, async (req, res) => {
   try {
     const { title, subject } = req.body;
 
@@ -34,7 +35,10 @@ router.get("/", verifyToken, async (req, res) => {
 // Toggle Complete
 router.put("/:id", verifyToken, async (req, res) => {
   try {
-    const task = await StudyTask.findById(req.params.id);
+    const task = await StudyTask.findOne({ _id: req.params.id, user: req.userId });
+    if (!task) {
+      return res.status(404).json({ message: "Task not found" });
+    }
     task.completed = !task.completed;
     await task.save();
     res.json(task);

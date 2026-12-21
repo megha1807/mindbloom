@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../api";
 import "./StudyPlanner.css";
 
 function StudyPlanner() {
@@ -7,13 +7,9 @@ function StudyPlanner() {
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState("");
 
-  const token = localStorage.getItem("token");
-
   const fetchTasks = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/study", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await axios.get("/study");
       setTasks(res.data);
     } catch (err) {
       console.error("Error fetching study tasks", err);
@@ -30,11 +26,7 @@ function StudyPlanner() {
     if (!title) return;
 
     try {
-      await axios.post(
-        "http://localhost:5000/api/study",
-        { title, subject: subject || "General" },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await axios.post("/study", { title, subject: subject || "General" });
 
       setTitle("");
       setSubject("");
@@ -46,11 +38,7 @@ function StudyPlanner() {
 
   const toggleTask = async (id) => {
     try {
-      await axios.put(
-        `http://localhost:5000/api/study/${id}`,
-        {},
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await axios.put(`/study/${id}`, {});
       fetchTasks();
     } catch (err) {
       console.error("Error toggling task status", err);
@@ -60,9 +48,7 @@ function StudyPlanner() {
   const deleteTask = async (e, id) => {
     e.stopPropagation(); // prevent toggling completion when clicking delete
     try {
-      await axios.delete(`http://localhost:5000/api/study/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await axios.delete(`/study/${id}`);
       fetchTasks();
     } catch (err) {
       console.error("Error deleting task", err);
