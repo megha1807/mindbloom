@@ -1,7 +1,7 @@
 # MindBloom
 
-> **Live Demo:** _Add your deployed Vercel/Netlify URL here after deploying_
-> **Demo Login:** _Add a demo account email & password here after seeding_
+> **Live Demo:** [https://mindbloom-xi-self.vercel.app](https://mindbloom-xi-self.vercel.app)
+> **Demo Login:** `demo@mindbloom.app` / `Demo1234!`
 > **Note:** On Render's free tier, the backend sleeps when idle — the first request can take ~30–50 seconds. MindBloom shows a "Waking up the server…" banner automatically while it starts.
 
 A full-stack productivity and mental wellness workstation built for students to stay focused, track how mood affects study output, and build consistent habits — even offline.
