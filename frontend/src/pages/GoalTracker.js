@@ -78,36 +78,48 @@ function GoalTracker() {
         <button onClick={createGoal}>Create Goal</button>
 
         <div style={{ marginTop: "30px" }}>
-          {goals.map((goal) => {
-            const percentage =
-              goal.target > 0
-                ? Math.min((sessionCount / goal.target) * 100, 100)
-                : 0;
+          {goals.length === 0 ? (
+            <div className="empty-state">
+              <img
+                src={`${process.env.PUBLIC_URL}/images/empty-goals.webp`}
+                alt="No goals yet"
+                className="empty-state-img"
+              />
+              <h4>Set your first study goal</h4>
+              <p>Create a session target above to track your progress bar here.</p>
+            </div>
+          ) : (
+            goals.map((goal) => {
+              const percentage =
+                goal.target > 0
+                  ? Math.min((sessionCount / goal.target) * 100, 100)
+                  : 0;
 
-            return (
-              <div key={goal._id} className="goal-item">
-                <h4>{goal.name}</h4>
+              return (
+                <div key={goal._id} className="goal-item">
+                  <h4>{goal.name}</h4>
 
-                <div className="progress-bar">
-                  <div
-                    className="progress-fill"
-                    style={{ width: `${percentage}%` }}
-                  ></div>
+                  <div className="progress-bar">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${percentage}%` }}
+                    ></div>
+                  </div>
+
+                  <p>
+                    {sessionCount} / {goal.target} Sessions
+                  </p>
+
+                  <button
+                    className="delete-btn"
+                    onClick={() => deleteGoal(goal._id)}
+                  >
+                    Delete
+                  </button>
                 </div>
-
-                <p>
-                  {sessionCount} / {goal.target} Sessions
-                </p>
-
-                <button
-                  className="delete-btn"
-                  onClick={() => deleteGoal(goal._id)}
-                >
-                  Delete
-                </button>
-              </div>
-            );
-          })}
+              );
+            })
+          )}
         </div>
       </div>
     </div>

@@ -25,33 +25,69 @@ function Login({ onLogin }) {
 
   return (
     <div className="auth-container">
-      <form className="auth-card" onSubmit={handleLogin}>
-        <h2>Login to MindBloom</h2>
+      <div className="auth-split">
+        <div
+          className="auth-visual"
+          style={{
+            backgroundImage: `linear-gradient(180deg, rgba(36, 54, 44, 0) 40%, rgba(36, 54, 44, 0.75) 100%), url(${process.env.PUBLIC_URL}/images/auth.webp), radial-gradient(circle at 30% 25%, #dbe7d5 0%, #c6dcc1 48%, #f2d4be 100%)`,
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          <div className="auth-visual-copy">
+            <h3>Calm focus, steady growth.</h3>
+            <p>
+              Track your study sessions, notice how mood shapes your focus, and
+              build gentle daily habits.
+            </p>
+          </div>
+        </div>
 
-        {error && <p className="error">{error}</p>}
+        <div className="auth-card">
+          <span className="auth-eyebrow">Welcome back</span>
+          <h2>Sign in to MindBloom</h2>
+          <p className="auth-subtitle">
+            Pick up your focus streak right where you left off.
+          </p>
 
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+          {error && <p className="error">{error}</p>}
 
-        <input
-          type="password"
-          placeholder="Enter your password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+          <form onSubmit={handleLogin}>
+            <div>
+              <label htmlFor="login-email">Email</label>
+              <input
+                id="login-email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
 
-        <button type="submit">Login</button>
+            <div>
+              <label htmlFor="login-password">Password</label>
+              <input
+                id="login-password"
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
 
-        <p style={{ marginTop: "15px" }}>
-          Don’t have an account? <Link to="/register">Register</Link>
-        </p>
-      </form>
+            <button type="submit" className="btn-primary">
+              Sign in
+            </button>
+          </form>
+
+          <p className="auth-footer">
+            New to MindBloom? <Link to="/register">Create an account</Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

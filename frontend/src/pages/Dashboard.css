@@ -1,16 +1,14 @@
 .dashboard-container {
-  padding: 40px 48px;
-  min-height: calc(100vh - 80px);
-  max-width: 1200px;
+  padding: 36px 24px 60px;
+  min-height: calc(100vh - 76px);
+  max-width: 1140px;
   margin: 0 auto;
 }
 
 .dashboard-container h2 {
   font-size: 2.2rem;
-  margin-bottom: 24px;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin-bottom: 22px;
+  color: var(--text);
 }
 
 .insights-summary-grid {
@@ -21,55 +19,59 @@
 }
 
 .insight-stat {
-  padding: 20px 24px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
 .insight-label {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .insight-value {
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent-dark);
 }
 
 .insight-sub {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 .insight-banner {
-  padding: 16px 24px;
+  padding: 18px 24px;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+  background: var(--surface-soft);
+  border-color: rgba(91, 138, 110, 0.24);
 }
 
 .insight-badge {
-  background: var(--primary-gradient);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 4px 10px;
+  background: var(--accent-warm);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 12px;
   border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
 .insight-banner p {
   margin: 0;
-  color: var(--text-primary);
-  font-size: 0.95rem;
+  color: var(--text);
+  font-size: 0.96rem;
   line-height: 1.5;
 }
 
@@ -81,25 +83,25 @@
 }
 
 .insight-empty {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  color: var(--muted);
+  font-size: 0.92rem;
   padding: 40px 12px;
   text-align: center;
 }
 
 .chart-card {
-  padding: 32px;
+  padding: 28px;
 }
 
 .chart-card h3 {
   font-size: 1.25rem;
-  color: var(--text-primary);
-  margin-bottom: 20px;
+  color: var(--text);
+  margin-bottom: 18px;
 }
 
 @media (max-width: 768px) {
   .dashboard-container {
-    padding: 24px 18px;
+    padding: 24px 16px;
   }
 
   .chart-card {

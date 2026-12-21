@@ -1,40 +1,38 @@
 .planner-container {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 76px);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   padding: 40px 20px;
 }
 
 .planner-card {
-  padding: 40px;
+  padding: 36px;
   width: 100%;
-  max-width: 600px;
+  max-width: 620px;
 }
 
 .planner-card h2 {
-  font-size: 2.2rem;
+  font-size: 2.15rem;
   margin-bottom: 4px;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text);
   text-align: center;
 }
 
 .planner-sub {
   font-size: 0.95rem;
-  color: var(--text-secondary);
-  margin-bottom: 30px;
+  color: var(--muted);
+  margin-bottom: 26px;
   text-align: center;
 }
 
 .task-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 32px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--glass-border);
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
 }
 
 .task-form button {
@@ -44,18 +42,18 @@
 .task-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .list-title {
-  font-size: 1.1rem;
-  color: var(--text-primary);
-  margin-bottom: 8px;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin-bottom: 4px;
 }
 
 .empty-text {
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  color: var(--muted);
+  font-size: 0.94rem;
   font-style: italic;
   text-align: center;
   padding: 20px;
@@ -64,36 +62,37 @@
 .task-item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  border-radius: var(--border-radius-sm);
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.01);
+  background: #fbfaf6;
+  border: 1px solid var(--border);
   transition: all 0.2s ease;
 }
 
 .task-item:hover {
-  transform: translateX(4px);
-  background: rgba(255, 255, 255, 0.03);
+  transform: translateX(3px);
+  background: var(--surface-soft);
 }
 
 .task-checkbox {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
-  border: 2px solid var(--glass-border);
+  border-radius: 7px;
+  border: 2px solid rgba(91, 138, 110, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary);
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.75rem;
   transition: all 0.2s ease;
 }
 
 .task-item.completed .task-checkbox {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: var(--primary);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .task-details {
@@ -104,10 +103,10 @@
 }
 
 .task-details h4 {
-  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.98rem;
   font-weight: 600;
-  color: var(--text-primary);
-  transition: all 0.2s ease;
+  color: var(--text);
 }
 
 .task-item.completed h4 {
@@ -120,30 +119,24 @@
   align-self: flex-start;
   font-size: 0.7rem;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 40px;
+  padding: 3px 9px;
+  border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .task-delete-btn {
   background: transparent;
   color: var(--text-muted);
   border: none;
-  font-size: 1.1rem;
-  padding: 6px;
-  border-radius: 6px;
+  font-size: 1rem;
+  padding: 6px 10px;
+  border-radius: 8px;
   cursor: pointer;
-  opacity: 0.6;
   transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .task-delete-btn:hover {
-  background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
-  opacity: 1;
-  transform: scale(1.1);
+  background: #fdecec;
+  color: #9b2c2c;
 }

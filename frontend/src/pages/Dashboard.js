@@ -60,9 +60,11 @@ function Dashboard() {
   };
 
   const tooltipStyle = {
-    background: "rgba(15, 23, 42, 0.92)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    borderRadius: "8px",
+    background: "#ffffff",
+    border: "1px solid rgba(60, 90, 70, 0.16)",
+    borderRadius: "12px",
+    boxShadow: "0 8px 24px rgba(36, 54, 44, 0.1)",
+    color: "#24362c",
   };
 
   return (
@@ -124,18 +126,18 @@ function Dashboard() {
                   margin={{ top: 10, right: 10, left: -16, bottom: 0 }}
                 >
                   <CartesianGrid
-                    stroke="rgba(255,255,255,0.05)"
-                    strokeDasharray="5 5"
+                    stroke="rgba(60, 90, 70, 0.1)"
+                    strokeDasharray="4 4"
                   />
                   <XAxis
                     dataKey="label"
-                    stroke="var(--text-secondary)"
+                    stroke="#6b8074"
                     fontSize={11}
                     tickLine={false}
                   />
                   <YAxis
                     yAxisId="left"
-                    stroke="var(--text-secondary)"
+                    stroke="#6b8074"
                     fontSize={11}
                     tickLine={false}
                   />
@@ -144,30 +146,30 @@ function Dashboard() {
                     orientation="right"
                     domain={[0, 4]}
                     ticks={[1, 2, 3, 4]}
-                    stroke="var(--text-secondary)"
+                    stroke="#6b8074"
                     fontSize={11}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={tooltipStyle}
-                    labelStyle={{ color: "white" }}
+                    labelStyle={{ color: "#24362c", fontWeight: 600 }}
                   />
                   <Bar
                     yAxisId="left"
                     dataKey="focusMinutes"
                     name="Focus (min)"
-                    fill="#6366f1"
-                    radius={[6, 6, 0, 0]}
+                    fill="#5b8a6e"
+                    radius={[8, 8, 0, 0]}
                   />
                   <Line
                     yAxisId="right"
                     type="monotone"
                     dataKey="avgMoodScore"
                     name="Mood Score"
-                    stroke="#ec4899"
+                    stroke="#e08d63"
                     strokeWidth={3}
                     connectNulls
-                    dot={{ r: 4 }}
+                    dot={{ r: 4, fill: "#e08d63" }}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -182,29 +184,29 @@ function Dashboard() {
                     margin={{ top: 10, right: 10, left: -16, bottom: 0 }}
                   >
                     <CartesianGrid
-                      stroke="rgba(255,255,255,0.05)"
-                      strokeDasharray="5 5"
+                      stroke="rgba(60, 90, 70, 0.1)"
+                      strokeDasharray="4 4"
                     />
                     <XAxis
                       dataKey="mood"
-                      stroke="var(--text-secondary)"
+                      stroke="#6b8074"
                       fontSize={11}
                       tickLine={false}
                     />
                     <YAxis
-                      stroke="var(--text-secondary)"
+                      stroke="#6b8074"
                       fontSize={11}
                       tickLine={false}
                     />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      labelStyle={{ color: "white" }}
+                      labelStyle={{ color: "#24362c", fontWeight: 600 }}
                     />
                     <Bar
                       dataKey="avgFocusMinutes"
                       name="Avg Focus (min)"
-                      fill="#8b5cf6"
-                      radius={[6, 6, 0, 0]}
+                      fill="#3f6b53"
+                      radius={[8, 8, 0, 0]}
                     />
                   </BarChart>
                 </ResponsiveContainer>
@@ -228,30 +230,30 @@ function Dashboard() {
             margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
           >
             <CartesianGrid
-              stroke="rgba(255,255,255,0.05)"
-              strokeDasharray="5 5"
+              stroke="rgba(60, 90, 70, 0.1)"
+              strokeDasharray="4 4"
             />
             <XAxis
               dataKey="date"
-              stroke="var(--text-secondary)"
+              stroke="#6b8074"
               fontSize={11}
               tickLine={false}
             />
             <YAxis
-              stroke="var(--text-secondary)"
+              stroke="#6b8074"
               fontSize={11}
               tickLine={false}
             />
             <Tooltip
               contentStyle={tooltipStyle}
-              labelStyle={{ color: "white" }}
+              labelStyle={{ color: "#24362c", fontWeight: 600 }}
             />
             <Line
               type="monotone"
               dataKey="sessions"
-              stroke="var(--primary)"
+              stroke="#5b8a6e"
               strokeWidth={3}
-              activeDot={{ r: 6 }}
+              activeDot={{ r: 6, fill: "#3f6b53" }}
             />
           </LineChart>
         </ResponsiveContainer>

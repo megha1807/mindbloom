@@ -1,59 +1,55 @@
 .features-page {
-  padding: 60px 20px;
-  min-height: calc(100vh - 80px);
+  padding: 52px 24px;
+  min-height: calc(100vh - 76px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
 .features-page h2 {
-  margin-bottom: 40px;
-  font-size: 2.2rem;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin-bottom: 32px;
+  font-size: 2.3rem;
+  color: var(--text);
 }
 
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  max-width: 1100px;
+  gap: 20px;
   width: 100%;
 }
 
 .feature-box {
-  padding: 36px 28px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--border-radius-md);
+  padding: 32px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   text-decoration: none;
-  color: var(--text-primary);
-  box-shadow: var(--shadow-md);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   text-align: left;
 }
 
 .feature-box h3 {
   font-size: 1.25rem;
-  color: var(--text-primary);
+  color: var(--text);
 }
 
 .feature-box p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 .feature-box:hover {
-  transform: translateY(-8px);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15);
-  background: var(--glass-hover);
+  transform: translateY(-5px);
+  border-color: rgba(91, 138, 110, 0.35);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-soft);
 }

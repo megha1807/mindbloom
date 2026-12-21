@@ -26,41 +26,81 @@ function Register() {
 
   return (
     <div className="auth-container">
-      <form className="auth-card" onSubmit={handleRegister}>
-        <h2>Create Account</h2>
+      <div className="auth-split">
+        <div
+          className="auth-visual"
+          style={{
+            backgroundImage: `linear-gradient(180deg, rgba(36, 54, 44, 0) 40%, rgba(36, 54, 44, 0.75) 100%), url(${process.env.PUBLIC_URL}/images/auth.webp), radial-gradient(circle at 30% 25%, #dbe7d5 0%, #c6dcc1 48%, #f2d4be 100%)`,
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          <div className="auth-visual-copy">
+            <h3>Start your calm study space.</h3>
+            <p>
+              Pair Pomodoro focus sessions with mood check-ins and weekly
+              insights built for students.
+            </p>
+          </div>
+        </div>
 
-        {error && <p className="error">{error}</p>}
+        <div className="auth-card">
+          <span className="auth-eyebrow">Get started</span>
+          <h2>Create your account</h2>
+          <p className="auth-subtitle">
+            Free forever for your personal focus and wellness routine.
+          </p>
 
-        <input
-          type="text"
-          placeholder="Enter your name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
+          {error && <p className="error">{error}</p>}
 
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+          <form onSubmit={handleRegister}>
+            <div>
+              <label htmlFor="register-name">Name</label>
+              <input
+                id="register-name"
+                type="text"
+                placeholder="Your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
 
-        <input
-          type="password"
-          placeholder="Create password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+            <div>
+              <label htmlFor="register-email">Email</label>
+              <input
+                id="register-email"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
 
-        <button type="submit">Register</button>
+            <div>
+              <label htmlFor="register-password">Password</label>
+              <input
+                id="register-password"
+                type="password"
+                placeholder="At least 6 characters"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
 
-        <p style={{ marginTop: "15px" }}>
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-      </form>
+            <button type="submit" className="btn-primary">
+              Create account
+            </button>
+          </form>
+
+          <p className="auth-footer">
+            Already have an account? <Link to="/login">Sign in</Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

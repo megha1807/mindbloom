@@ -99,20 +99,20 @@ function MoodTracker() {
   };
 
   return (
-    <div style={{ padding: "40px 20px", maxWidth: "900px", margin: "auto" }}>
-      <h2 style={{ textAlign: "center", marginBottom: "8px", fontSize: "2.2rem", background: "var(--primary-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-        😊 Mood Tracker
+    <div style={{ padding: "36px 24px 60px", maxWidth: "1000px", margin: "auto" }}>
+      <h2 style={{ textAlign: "center", marginBottom: "8px", fontSize: "2.2rem", color: "var(--text)" }}>
+        Mood Tracker
       </h2>
-      <p style={{ textAlign: "center", color: "var(--text-secondary)", marginBottom: "32px", fontSize: "0.95rem" }}>
-        Align your emotional wellness with your academic productivity
+      <p style={{ textAlign: "center", color: "var(--muted)", marginBottom: "32px", fontSize: "0.98rem" }}>
+        Notice how your emotional wellness aligns with your study rhythm.
       </p>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: "30px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "24px" }}>
         {/* LEFT COLUMN: LOG MOOD & ADVICE */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
           <div className="glass-panel" style={{ padding: "28px" }}>
-            <h3 style={{ marginBottom: "16px", fontSize: "1.2rem" }}>How are you feeling today?</h3>
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+            <h3 style={{ marginBottom: "16px", fontSize: "1.25rem" }}>How are you feeling today?</h3>
+            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
                 {MOODS.map((m) => (
                   <button
@@ -125,16 +125,16 @@ function MoodTracker() {
                       alignItems: "center",
                       gap: "6px",
                       padding: "12px 6px",
-                      borderRadius: "12px",
-                      background: selectedMood === m.name ? "rgba(99, 102, 241, 0.15)" : "rgba(255,255,255,0.02)",
-                      border: `1px solid ${selectedMood === m.name ? "var(--primary)" : "var(--glass-border)"}`,
-                      color: "white",
+                      borderRadius: "14px",
+                      background: selectedMood === m.name ? "var(--surface-soft)" : "#fbfaf6",
+                      border: `1px solid ${selectedMood === m.name ? "var(--accent)" : "var(--border)"}`,
+                      color: "var(--text)",
                       cursor: "pointer",
-                      transition: "all 0.2s ease"
+                      transition: "all 0.2s ease",
                     }}
                   >
-                    <span style={{ fontSize: "1.8rem" }}>{m.emoji}</span>
-                    <span style={{ fontSize: "0.75rem", fontWeight: "600", color: selectedMood === m.name ? "var(--primary)" : "var(--text-secondary)" }}>{m.name}</span>
+                    <span style={{ fontSize: "1.7rem" }}>{m.emoji}</span>
+                    <span style={{ fontSize: "0.78rem", fontWeight: "600", color: selectedMood === m.name ? "var(--accent-dark)" : "var(--muted)" }}>{m.name}</span>
                   </button>
                 ))}
               </div>
@@ -144,64 +144,63 @@ function MoodTracker() {
                 <input
                   id="mood-note"
                   type="text"
-                  placeholder="What's making you feel this way? (Optional)"
+                  placeholder="What is shaping your mood today? (optional)"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  style={{ background: "rgba(0,0,0,0.2)" }}
                 />
               </div>
 
               <button type="submit" className="btn-primary" style={{ width: "100%" }}>
-                Save Mood Log
+                Save mood log
               </button>
             </form>
           </div>
 
-          <div className="glass-panel" style={{ padding: "24px" }}>
-            <h4 style={{ color: "var(--secondary)", fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "8px" }}>
-              Mental Wellness Insight
+          <div className="glass-panel" style={{ padding: "24px", background: "var(--surface-soft)", borderColor: "rgba(91, 138, 110, 0.24)" }}>
+            <h4 style={{ color: "var(--accent-dark)", fontSize: "0.76rem", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "8px" }}>
+              Wellness reflection
             </h4>
-            <p style={{ fontSize: "0.95rem", lineHeight: "1.5", color: "var(--text-primary)" }}>
+            <p style={{ fontSize: "0.95rem", lineHeight: "1.55", color: "var(--text)" }}>
               {getWellnessAdvice()}
             </p>
           </div>
         </div>
 
         {/* RIGHT COLUMN: ANALYTICS & HISTORY */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
           <div className="glass-panel" style={{ padding: "28px" }}>
-            <h3 style={{ marginBottom: "20px", fontSize: "1.2rem" }}>Mood Analytics</h3>
-            <div style={{ width: "100%", height: "200px" }}>
+            <h3 style={{ marginBottom: "18px", fontSize: "1.25rem" }}>Mood distribution</h3>
+            <div style={{ width: "100%", height: "210px" }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <XAxis dataKey="mood" stroke="var(--text-secondary)" fontSize={11} tickLine={false} />
-                  <YAxis stroke="var(--text-secondary)" fontSize={11} tickLine={false} />
+                  <XAxis dataKey="mood" stroke="#6b8074" fontSize={11} tickLine={false} />
+                  <YAxis stroke="#6b8074" fontSize={11} tickLine={false} />
                   <Tooltip
                     contentStyle={{
-                      background: "rgba(15, 23, 42, 0.9)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      borderRadius: "8px"
+                      background: "#ffffff",
+                      border: "1px solid rgba(60, 90, 70, 0.16)",
+                      borderRadius: "12px",
+                      boxShadow: "0 8px 24px rgba(36, 54, 44, 0.1)",
                     }}
-                    labelStyle={{ color: "white" }}
+                    labelStyle={{ color: "#24362c", fontWeight: 600 }}
                   />
-                  <Bar dataKey="count" fill="url(#bar-grad)" radius={[4, 4, 0, 0]}>
-                    <defs>
-                      <linearGradient id="bar-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#6366f1" />
-                        <stop offset="100%" stopColor="#8b5cf6" />
-                      </linearGradient>
-                    </defs>
-                  </Bar>
+                  <defs>
+                    <linearGradient id="sage-bar-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#6fa182" />
+                      <stop offset="100%" stopColor="#3f6b53" />
+                    </linearGradient>
+                  </defs>
+                  <Bar dataKey="count" fill="url(#sage-bar-grad)" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="glass-panel" style={{ padding: "28px", flex: 1, maxHeight: "300px", display: "flex", flexDirection: "column" }}>
-            <h3 style={{ marginBottom: "16px", fontSize: "1.2rem" }}>Mood Logs</h3>
+          <div className="glass-panel" style={{ padding: "28px", flex: 1, maxHeight: "320px", display: "flex", flexDirection: "column" }}>
+            <h3 style={{ marginBottom: "16px", fontSize: "1.25rem" }}>Recent mood logs</h3>
             <div style={{ overflowY: "auto", flex: 1, paddingRight: "4px" }}>
               {moods.length === 0 ? (
-                <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", fontStyle: "italic" }}>No entries logged yet.</p>
+                <p style={{ color: "var(--muted)", fontSize: "0.9rem", fontStyle: "italic" }}>No entries logged yet.</p>
               ) : (
                 <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
                   {moods.map((m) => {
@@ -214,17 +213,17 @@ function MoodTracker() {
                           alignItems: "center",
                           justifyContent: "space-between",
                           padding: "12px 14px",
-                          background: "rgba(255,255,255,0.01)",
-                          border: "1px solid rgba(255,255,255,0.04)",
-                          borderRadius: "8px"
+                          background: "#fbfaf6",
+                          border: "1px solid var(--border)",
+                          borderRadius: "12px",
                         }}
                       >
                         <div>
                           <span style={{ fontSize: "1.2rem", marginRight: "10px" }}>
                             {moodObj ? moodObj.emoji : "😊"}
                           </span>
-                          <strong style={{ fontSize: "0.9rem" }}>{m.mood}</strong>
-                          <p style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginTop: "2px" }}>
+                          <strong style={{ fontSize: "0.92rem", color: "var(--text)" }}>{m.mood}</strong>
+                          <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: "2px" }}>
                             {m.note || "No notes"}
                           </p>
                         </div>
