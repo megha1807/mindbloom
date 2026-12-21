@@ -1,66 +1,111 @@
-# MindBloom
+<div align="center">
 
-> **Live Demo:** [https://mindbloom-xi-self.vercel.app](https://mindbloom-xi-self.vercel.app)
-> **Demo Login:** `demo@mindbloom.app` / `Demo1234!`
-> **Note:** On Render's free tier, the backend sleeps when idle — the first request can take ~30–50 seconds. MindBloom shows a "Waking up the server…" banner automatically while it starts.
+# 🌱 MindBloom
 
-A full-stack productivity and mental wellness workstation built for students to stay focused, track how mood affects study output, and build consistent habits — even offline.
+**A productivity and mental wellness PWA that helps students see how their mood shapes their focus.**
 
----
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mindbloom--xi--self.vercel.app-6366f1?style=for-the-badge)](https://mindbloom-xi-self.vercel.app/)
 
-## Why MindBloom?
+[![CI](https://github.com/megha1807/mindbloom/actions/workflows/ci.yml/badge.svg)](https://github.com/megha1807/mindbloom/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
 
-Students juggle deadlines, burnout, and distraction across too many separate apps. MindBloom combines a Pomodoro focus timer, study task planner, mood check-ins, and streaks in one place — and correlates **daily mood with focus minutes** in a weekly insights report so students can see *when* and *how* they actually do their best work.
+</div>
 
----
+## Try it now
+
+| Item | Value |
+| --- | --- |
+| **Live app** | [https://mindbloom-xi-self.vercel.app](https://mindbloom-xi-self.vercel.app) |
+| **Demo email** | `demo@mindbloom.app` |
+| **Demo password** | `Demo1234!` |
+
+> Heads up: the backend runs on Render's free tier, so it sleeps when idle. The first request can take 30 to 50 seconds. MindBloom shows a "Waking up the server..." banner while it starts. The demo account is shared, so its data may change over time.
 
 ## Screenshots
 
-**Dashboard**
-![MindBloom Dashboard](./screenshots/dashboard.png)
+<table>
+  <tr>
+    <td align="center"><b>Dashboard</b><br/><img src="screenshots/dashboard.png" alt="MindBloom Dashboard" width="100%"/></td>
+    <td align="center"><b>Mood Tracker</b><br/><img src="screenshots/mood-tracker.png" alt="Mood Tracker" width="100%"/></td>
+    <td align="center"><b>Tools and Features</b><br/><img src="screenshots/tools.png" alt="Tools Page" width="100%"/></td>
+  </tr>
+</table>
 
-**Mood Tracker**
-![Mood Tracker](./screenshots/mood-tracker.png)
+## Why MindBloom?
 
-**Tools & Features**
-![Tools Page](./screenshots/tools.png)
+Students juggle deadlines, burnout, and distraction across too many separate apps. MindBloom brings a Pomodoro focus timer, a study planner, mood check-ins, and streaks into one place. Its weekly insights report connects daily mood with focus minutes, so students can see when and how they actually do their best work.
 
----
+## Features
 
-## Key Features
+### Focus and productivity
+- **Focus timer with task linking:** run Pomodoro sessions tied to tasks from the Study Planner.
+- **Ambient soundscapes:** rain, forest, cafe, and stream loops to set the mood.
+- **Goals, streaks, and badges:** set session targets, build a study streak, and unlock achievements.
 
-- **Weekly Insights Report** — Correlates logged mood scores with focus minutes over the last 7 days, highlighting best focus day, average focus minutes by mood, and actionable recommendations (`GET /api/insights/weekly`).
-- **Offline-Ready Focus Timer (PWA)** — Installable web app with a service worker caching the app shell. Pomodoro sessions continue offline and queue in `localStorage`, auto-syncing once connectivity returns.
-- **Ambient Soundscapes & Task Linking** — Rain, forest, cafe, and stream audio loops paired with tasks selected from the Study Planner.
-- **Mood Tracking & Wellness Corner** — Emoji check-ins, mood trend chart, 4-7-8 guided breathing bubble, and daily affirmations.
-- **Goals, Streaks & Badges** — Session targets, study streaks, and unlockable achievement badges.
-- **Security & Reliability** — JWT auth, bcrypt hashing, input validation middleware, `express-rate-limit` throttling, domain-restricted CORS, Jest + Supertest API tests, and GitHub Actions CI.
+### Wellness
+- **Mood tracking:** quick emoji check-ins with a mood trend chart.
+- **Wellness Corner:** an interactive 4-7-8 breathing guide and daily affirmations.
 
----
+### Insights
+- **Weekly insights report:** correlates mood scores with focus minutes over the last 7 days. It highlights your best focus day, average focus minutes by mood, and practical recommendations.
+- **Analytics dashboard:** summary cards, a 7-day focus vs mood chart, and an average focus by mood chart, built with Recharts.
+
+### Reliability and security
+- **Installable and offline-ready:** a service worker caches the app shell. Sessions completed offline are saved locally and sync automatically when you reconnect.
+- **Hardened API:** JWT authentication, bcrypt password hashing, request validation, rate limiting, ownership checks on records, and a domain-restricted CORS allowlist.
+- **Tested and automated:** Jest and Supertest API tests, with GitHub Actions running tests and a production build on every push.
 
 ## Architecture
 
-```text
-React PWA (Vercel / Netlify)
-   │  axios client (REACT_APP_API_URL) + offline session queue
-   ▼
-Express 5 REST API (Render)
-   │  CORS allowlist • rate limiting • request validation • JWT auth
-   ▼
-MongoDB Atlas (Mongoose models: User, FocusSession, Mood, StudyTask, Goal)
+```mermaid
+flowchart TD
+    A["React PWA<br/>Vercel"] -->|"Axios client + offline session queue"| B["Express REST API<br/>Render"]
+    B -->|"CORS allowlist, rate limiting,<br/>validation, JWT auth"| C[("MongoDB Atlas")]
+    C --- D["User, FocusSession, Mood,<br/>StudyTask, Goal"]
 ```
 
----
+## Project structure
 
-## Tech Stack
+```text
+mindbloom
+├── .github/workflows   CI pipeline (tests and frontend build)
+├── backend
+│   ├── __tests__       Jest and Supertest API tests
+│   ├── middleware      auth and request validation
+│   ├── models          Mongoose schemas
+│   ├── routes          REST endpoints
+│   ├── scripts         demo data seed script
+│   ├── utils           helpers such as weekly insights logic
+│   ├── app.js          Express app (importable for tests)
+│   └── server.js       DB connection and server start
+├── frontend
+│   ├── public          manifest, service worker, and SPA redirects
+│   ├── vercel.json     Vercel rewrite rules for React Router
+│   └── src
+│       ├── components  reusable UI pieces
+│       ├── pages       route-level screens
+│       └── App.js
+└── screenshots
+```
 
-- **Frontend:** React, React Router, Axios, Recharts, Framer Motion, Vanilla CSS, Service Worker / Web App Manifest
-- **Backend:** Node.js, Express 5, MongoDB, Mongoose, JWT, bcryptjs, express-rate-limit
-- **Testing & CI:** Jest, Supertest, GitHub Actions (`.github/workflows/ci.yml`)
+## Tech stack
 
----
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React, React Router, Axios, Recharts, Framer Motion, Vanilla CSS, Service Worker, Web App Manifest |
+| **Backend** | Node.js, Express 5, MongoDB, Mongoose, JWT, bcryptjs, express-rate-limit |
+| **Testing and CI** | Jest, Supertest, GitHub Actions |
+| **Hosting** | Vercel (frontend), Render (backend), MongoDB Atlas (database) |
 
-## Local Setup
+## Getting started
+
+### Prerequisites
+- Node.js 18 or newer
+- A MongoDB Atlas cluster (or a local MongoDB instance)
 
 ### 1. Clone the repository
 ```bash
@@ -68,7 +113,7 @@ git clone https://github.com/megha1807/mindbloom.git
 cd mindbloom
 ```
 
-### 2. Backend
+### 2. Start the backend
 ```bash
 cd backend
 npm install
@@ -77,45 +122,84 @@ cp .env.example .env
 npm start
 ```
 
-### 3. Frontend
+### 3. Start the frontend
 ```bash
-cd ../frontend
+cd frontend
 npm install
 cp .env.example .env
 # Defaults to REACT_APP_API_URL=http://localhost:5000/api
 npm start
 ```
 
-- Frontend: `http://localhost:3000` (or `http://localhost:3001` if port `3000` is busy)
-- Backend: `http://localhost:5000`
-- Health check: `http://localhost:5000/api/health`
+| Service | URL |
+| --- | --- |
+| **Frontend** | `http://localhost:3000` (or `3001` if `3000` is busy) |
+| **Backend** | `http://localhost:5000` |
+| **Health check** | `http://localhost:5000/api/health` |
 
-### Run Tests
+### 4. Optional: seed demo data
+```bash
+cd backend
+npm run seed:demo
+```
+This creates a demo user with a week of moods and focus sessions, plus sample goals and study tasks. You can override the login with `DEMO_EMAIL` and `DEMO_PASSWORD`.
+
+### Run the tests
 ```bash
 cd backend
 npm test
 ```
 
----
+## Environment variables
 
-## Environment Variables
+### Backend (`backend/.env` or your Render dashboard)
 
-### Backend (`backend/.env` or Render dashboard)
 | Variable | Description |
 | --- | --- |
-| `PORT` | Server port (Render sets this automatically; default `5000`) |
+| `PORT` | Server port. Render sets this automatically. Defaults to `5000`. |
 | `MONGO_URI` | MongoDB Atlas connection string |
-| `JWT_SECRET` | Long random secret used to sign JWTs |
-| `CLIENT_URL` | Comma-separated allowed frontend origins (e.g. `https://mindbloom.vercel.app`) |
+| `JWT_SECRET` | Long random secret used to sign tokens |
+| `CLIENT_URL` | Comma-separated allowed frontend origins, with no trailing slash (for example `https://mindbloom-xi-self.vercel.app`) |
 
-### Frontend (`frontend/.env` or Vercel/Netlify dashboard)
+### Frontend (`frontend/.env` or your Vercel dashboard)
+
 | Variable | Description |
 | --- | --- |
-| `REACT_APP_API_URL` | Deployed backend API base URL including `/api` (e.g. `https://mindbloom-api.onrender.com/api`) |
+| `REACT_APP_API_URL` | Backend API base URL including `/api` (for example `https://mindbloom-api-j45n.onrender.com/api`) |
 
----
+## API overview
 
-## Suggested GitHub Repo Metadata
+| Method | Endpoint | Purpose | Auth |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | Service health check | Public |
+| `POST` | `/api/auth/register` | Register a new account | Public |
+| `POST` | `/api/auth/login` | Sign in and receive a JWT | Public |
+| `GET`, `POST` | `/api/focus` | List or log focus sessions | JWT |
+| `GET` | `/api/focus/count` | Total completed work sessions | JWT |
+| `GET` | `/api/focus/analytics` | Daily focus session counts | JWT |
+| `GET`, `POST` | `/api/moods` | List or log mood check-ins | JWT |
+| `GET`, `POST`, `DELETE` | `/api/goals`, `/api/goals/:id` | Create, list, or delete goals | JWT |
+| `GET`, `POST`, `PUT`, `DELETE` | `/api/study`, `/api/study/:id` | Manage study planner tasks | JWT |
+| `GET` | `/api/stats` | Sessions, goals, streak, and badges | JWT |
+| `GET` | `/api/insights/weekly` | 7-day mood vs focus report | JWT |
 
-- **Description:** Full-stack student productivity & mental wellness PWA with offline Pomodoro timer, mood-vs-focus weekly insights, and Express/MongoDB API.
-- **Topics:** `react`, `nodejs`, `express`, `mongodb`, `pwa`, `pomodoro`, `recharts`, `full-stack`, `jest`, `mental-wellness`
+All protected endpoints verify the JWT and scope reads, updates, and deletes to the signed-in user.
+
+## Deployment
+
+1. **Database:** create a MongoDB Atlas cluster and allow network access from anywhere (`0.0.0.0/0`) so Render can connect.
+2. **Backend (Render):** create a Web Service with root directory `backend`, build command `npm install`, start command `npm start`, and set `MONGO_URI`, `JWT_SECRET`, and `CLIENT_URL`.
+3. **Frontend (Vercel):** import the repo with root directory `frontend` and set `REACT_APP_API_URL` to your Render URL plus `/api`. A rewrite rule in `vercel.json` keeps client-side routes working on refresh.
+4. **Connect them:** set `CLIENT_URL` on Render to the final frontend origin and redeploy.
+
+## Ideas for the future
+
+- Email or browser reminders for study sessions and mood check-ins
+- Exportable weekly reports
+- Shared study rooms for group focus sessions
+
+## Author
+
+Built by Megha ([@megha1807](https://github.com/megha1807)).
+
+If you find this project useful, a star on the repo is always appreciated.
