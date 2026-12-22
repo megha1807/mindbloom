@@ -18,6 +18,10 @@ const {
 } = require("../utils/weeklyInsights");
 
 describe("MindBloom API", () => {
+  beforeEach(() => {
+    jest.spyOn(User, "exists").mockResolvedValue({ _id: "507f1f77bcf86cd799439011" });
+  });
+
   afterEach(() => {
     jest.restoreAllMocks();
   });
@@ -293,5 +297,14 @@ describe("MindBloom API", () => {
       .set("Authorization", `Bearer ${token}`)
       .send({ currentPassword: "Demo1234!" });
     expect(res.status).toBe(403);
+  });
+
+  test("Protected route rejects JWT when user has been deleted", async () => {
+    jest.spyOn(User, "exists").mockResolvedValue(null);
+    const token = jwt.sign({ id: "507f1f77bcf86cd799439099" }, process.env.JWT_SECRET);
+    const res = await request(app)
+      .get("/api/insights/weekly")
+      .set("Authorization", `Bearer ${token}`);
+    expect(res.status).toBe(401);
   });
 });

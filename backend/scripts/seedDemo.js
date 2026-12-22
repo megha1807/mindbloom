@@ -58,23 +58,70 @@ async function seed() {
     { user: user._id, name: "Exam Prep Pomodoro Goal", target: 20 },
   ]);
 
-  const plan = [
-    { daysAgo: 6, mood: "Calm", note: "Steady morning start", sessions: 2 },
-    { daysAgo: 5, mood: "Happy", note: "Finished problem set early", sessions: 3 },
-    { daysAgo: 4, mood: "Stressed", note: "Midterm deadline looming", sessions: 1 },
-    { daysAgo: 3, mood: "Calm", note: "Breathing guide helped reset", sessions: 2 },
-    { daysAgo: 2, mood: "Happy", note: "Great flow with rain soundscape", sessions: 4 },
-    { daysAgo: 1, mood: "Stressed", note: "Lots of reading today", sessions: 1 },
-    { daysAgo: 0, mood: "Happy", note: "Consistent streak going strong", sessions: 3 },
-  ];
-
   const now = new Date();
   const moodDocs = [];
   const sessionDocs = [];
 
-  for (const day of plan) {
+  // Deterministic 12-week history (84 days) with realistic gaps and an
+  // Evening + 45-minute pattern on Happy/Calm days so Smart Insights look real.
+  for (let daysAgo = 83; daysAgo >= 7; daysAgo -= 1) {
+    // Skip ~30% of days deterministically for an authentic habit pattern
+    if ((daysAgo * 7 + 3) % 10 < 3) continue;
+
     const baseDate = new Date(now);
-    baseDate.setUTCHours(10, 0, 0, 0);
+    baseDate.setUTCHours(13, 0, 0, 0); // ~18:30 IST (Evening)
+    baseDate.setUTCDate(baseDate.getUTCDate() - daysAgo);
+
+    const moodCycle = daysAgo % 5;
+    const mood =
+      moodCycle === 0 || moodCycle === 2
+        ? "Happy"
+        : moodCycle === 1 || moodCycle === 3
+        ? "Calm"
+        : "Stressed";
+
+    const sessionsCount =
+      mood === "Happy" ? 2 + (daysAgo % 2) : mood === "Calm" ? 2 : 1;
+    const duration = mood === "Stressed" ? 25 : 45;
+
+    moodDocs.push({
+      user: user._id,
+      mood,
+      note:
+        mood === "Happy"
+          ? "Solid evening deep-work flow"
+          : mood === "Calm"
+          ? "Steady progress with ambient rain"
+          : "Busy day — kept sprints short",
+      date: baseDate,
+    });
+
+    for (let i = 0; i < sessionsCount; i += 1) {
+      const completedAt = new Date(baseDate.getTime() + i * 50 * 60 * 1000);
+      sessionDocs.push({
+        user: user._id,
+        type: "work",
+        duration,
+        taskId: tasks[(daysAgo + i) % tasks.length]._id,
+        completedAt,
+      });
+    }
+  }
+
+  // Last 7 days: crisp, balanced weekly chart (stronger on Happy/Calm evenings)
+  const recentPlan = [
+    { daysAgo: 6, mood: "Calm", note: "Steady evening start", sessions: 2, duration: 45, hourUtc: 13 },
+    { daysAgo: 5, mood: "Happy", note: "Finished problem set early", sessions: 2, duration: 45, hourUtc: 13 },
+    { daysAgo: 4, mood: "Stressed", note: "Midterm deadline looming", sessions: 1, duration: 25, hourUtc: 10 },
+    { daysAgo: 3, mood: "Calm", note: "Breathing guide helped reset", sessions: 2, duration: 45, hourUtc: 13 },
+    { daysAgo: 2, mood: "Happy", note: "Great flow with rain soundscape", sessions: 3, duration: 45, hourUtc: 12 },
+    { daysAgo: 1, mood: "Stressed", note: "Lots of reading today", sessions: 1, duration: 25, hourUtc: 11 },
+    { daysAgo: 0, mood: "Happy", note: "Consistent streak going strong", sessions: 2, duration: 45, hourUtc: 13 },
+  ];
+
+  for (const day of recentPlan) {
+    const baseDate = new Date(now);
+    baseDate.setUTCHours(day.hourUtc, 15, 0, 0);
     baseDate.setUTCDate(baseDate.getUTCDate() - day.daysAgo);
 
     moodDocs.push({
@@ -85,11 +132,11 @@ async function seed() {
     });
 
     for (let i = 0; i < day.sessions; i += 1) {
-      const completedAt = new Date(baseDate.getTime() + i * 45 * 60 * 1000);
+      const completedAt = new Date(baseDate.getTime() + i * 50 * 60 * 1000);
       sessionDocs.push({
         user: user._id,
         type: "work",
-        duration: 25,
+        duration: day.duration,
         taskId: tasks[i % tasks.length]._id,
         completedAt,
       });
@@ -99,7 +146,9 @@ async function seed() {
   await Mood.insertMany(moodDocs);
   await FocusSession.insertMany(sessionDocs);
 
-  console.log(`Seeded ${moodDocs.length} moods, ${sessionDocs.length} focus sessions, 2 goals, 4 tasks.`);
+  console.log(
+    `Seeded ${moodDocs.length} moods, ${sessionDocs.length} focus sessions across 12 weeks, 2 goals, 4 tasks.`
+  );
   await mongoose.disconnect();
 }
 
