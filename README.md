@@ -54,12 +54,15 @@ Students juggle deadlines, burnout, and distraction across too many separate app
 - **Wellness Corner:** an interactive 4-7-8 breathing guide and daily affirmations.
 
 ### Insights
-- **Weekly insights report:** correlates mood scores with focus minutes over the last 7 days. It highlights your best focus day, average focus minutes by mood, and practical recommendations.
-- **Analytics dashboard:** summary cards, a 7-day focus vs mood chart, and an average focus by mood chart, built with Recharts.
+- **Weekly insights report:** correlates mood scores with focus minutes over the last 7 days (unlocks at 3+ active days). It highlights your best focus day, average focus minutes by mood, and practical recommendations.
+- **Smart study recommendations:** analyzes your focus history (timezone-aware, unlocks at 8+ sessions) to suggest your strongest time of day and session length, with one-click pre-selection on the Focus Timer.
+- **12-week focus heatmap:** a GitHub-style calendar shaded in sage greens by daily minutes studied.
+- **Analytics dashboard:** summary cards, a 7-day focus vs mood chart, an average focus by mood chart, and daily session trends built with Recharts.
 
-### Reliability and security
+### Reliability, privacy, and security
 - **Installable and offline-ready:** a service worker caches the app shell. Sessions completed offline are saved locally and sync automatically when you reconnect.
-- **Hardened API:** JWT authentication, bcrypt password hashing, request validation, rate limiting, ownership checks on records, and a domain-restricted CORS allowlist.
+- **Settings and privacy controls:** edit display name, toggle browser reminders (permission requested only on toggle), change password (current password required), export all data as JSON or formula-safe CSV without the password hash, and permanently delete your account and all owned data.
+- **Hardened API:** JWT authentication, bcrypt password hashing, request validation, rate limiting on auth/password/delete endpoints, demo-account protection, ownership checks on records, and a domain-restricted CORS allowlist.
 - **Tested and automated:** Jest and Supertest API tests, with GitHub Actions running tests and a production build on every push.
 
 ## Architecture

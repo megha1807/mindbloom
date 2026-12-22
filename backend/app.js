@@ -63,6 +63,8 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api", apiLimiter);
 app.use("/api/auth", authLimiter, authRoutes);
+app.use("/api/user/password", authLimiter);
+app.use("/api/user/account", authLimiter);
 app.use("/api/moods", moodRoutes);
 app.use("/api/study", studyRoutes);
 app.use("/api/focus", focusRoutes);

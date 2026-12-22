@@ -249,4 +249,49 @@ describe("MindBloom API", () => {
     expect(res.body.goals).toHaveLength(1);
     expect(res.body.studyTasks).toHaveLength(1);
   });
+
+  test("GET /api/user/export?format=csv neutralizes formula injection", async () => {
+    const userId = "507f1f77bcf86cd799439012";
+    const token = jwt.sign({ id: userId }, process.env.JWT_SECRET);
+
+    jest.spyOn(User, "findById").mockReturnValue({
+      select: jest.fn().mockReturnValue({
+        lean: jest.fn().mockResolvedValue({
+          _id: userId,
+          name: "Alice",
+          email: "alice@example.com",
+        }),
+      }),
+    });
+    jest.spyOn(FocusSession, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([]) });
+    jest.spyOn(Mood, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([]) });
+    jest.spyOn(Goal, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([]) });
+    jest.spyOn(StudyTask, "find").mockReturnValue({
+      lean: jest.fn().mockResolvedValue([
+        { title: "=1+1", subject: "Math", completed: false },
+      ]),
+    });
+
+    const res = await request(app)
+      .get("/api/user/export?format=csv")
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.headers["content-type"]).toMatch(/text\/csv/);
+    expect(res.text).toContain('"\'=1+1"');
+  });
+
+  test("DELETE /api/user/account blocks demo account regardless of email case", async () => {
+    const token = jwt.sign({ id: "507f1f77bcf86cd799439011" }, process.env.JWT_SECRET);
+    jest.spyOn(User, "findById").mockResolvedValue({
+      _id: "507f1f77bcf86cd799439011",
+      email: "Demo@MindBloom.app",
+      password: "hashed",
+    });
+    const res = await request(app)
+      .delete("/api/user/account")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ currentPassword: "Demo1234!" });
+    expect(res.status).toBe(403);
+  });
 });

@@ -214,7 +214,8 @@ function Settings({ onLogout }) {
           <FiBell aria-hidden="true" /> Browser reminders
         </h3>
         <p className="settings-help">
-          Permission is only requested when you turn a reminder on.
+          Permission is only requested when you turn a reminder on. Browser
+          reminders fire while MindBloom is open or installed.
         </p>
         <div className="toggle-row">
           <div>
