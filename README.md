@@ -29,9 +29,12 @@
 
 <table>
   <tr>
-    <td align="center"><b>Dashboard</b><br/><img src="screenshots/dashboard.png" alt="MindBloom Dashboard" width="100%"/></td>
-    <td align="center"><b>Mood Tracker</b><br/><img src="screenshots/mood-tracker.png" alt="Mood Tracker" width="100%"/></td>
-    <td align="center"><b>Tools and Features</b><br/><img src="screenshots/tools.png" alt="Tools Page" width="100%"/></td>
+    <td align="center" width="50%"><b>Home</b><br/><img src="screenshots/home.jpg" alt="MindBloom Home Page" width="100%"/></td>
+    <td align="center" width="50%"><b>Dashboard</b><br/><img src="screenshots/dashboard.png" alt="MindBloom Dashboard" width="100%"/></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><b>Mood Tracker</b><br/><img src="screenshots/mood-tracker.png" alt="Mood Tracker" width="100%"/></td>
+    <td align="center" width="50%"><b>Tools and Features</b><br/><img src="screenshots/tools.png" alt="Tools Page" width="100%"/></td>
   </tr>
 </table>
 
