@@ -27,6 +27,9 @@ function Navbar({ token, handleLogout }) {
             <NavLink to="/features" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
               Tools
             </NavLink>
+            <NavLink to="/settings" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+              Settings
+            </NavLink>
             <button className="logout-btn" onClick={handleLogoutClick}>
               Logout
             </button>

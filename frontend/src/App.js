@@ -12,6 +12,7 @@ import StudyPlanner from "./pages/StudyPlanner";
 import FocusTimer from "./pages/FocusTimer";
 import GoalTracker from "./pages/GoalTracker";
 import Dashboard from "./pages/Dashboard";
+import Settings from "./pages/Settings";
 
 function PrivateRoute({ children, token }) {
   return token ? children : <Navigate to="/login" replace />;
@@ -68,6 +69,14 @@ function App() {
           element={
             <PrivateRoute token={token}>
               <Dashboard />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <PrivateRoute token={token}>
+              <Settings onLogout={logoutUser} />
             </PrivateRoute>
           }
         />

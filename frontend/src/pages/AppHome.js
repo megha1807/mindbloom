@@ -53,12 +53,8 @@ function AppHome({ stats, loading }) {
     return () => clearInterval(interval);
   }, [breathingActive, breathPhase]);
 
-  // Request notification permission
+  // Gentle reminder only when permission is already granted by user in Settings
   useEffect(() => {
-    if ("Notification" in window && Notification.permission === "default") {
-      Notification.requestPermission();
-    }
-
     const interval = setInterval(() => {
       const now = new Date();
       if (now.getHours() === 19 && now.getMinutes() === 0) {

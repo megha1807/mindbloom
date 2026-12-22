@@ -1,4 +1,4 @@
-const CACHE_NAME = "mindbloom-shell-v4";
+const CACHE_NAME = "mindbloom-shell-v5";
 const APP_SHELL = ["/", "/index.html", "/manifest.json", "/favicon.ico"];
 
 self.addEventListener("install", (event) => {

@@ -1,12 +1,16 @@
 const request = require("supertest");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
 
 process.env.JWT_SECRET = "test-secret";
 process.env.CLIENT_URL = "https://mindbloom.example.com";
 
 const app = require("../app");
+const User = require("../models/User");
 const FocusSession = require("../models/FocusSession");
 const Mood = require("../models/Mood");
+const Goal = require("../models/Goal");
+const StudyTask = require("../models/StudyTask");
 const {
   buildWeeklyInsights,
   computeSmartInsights,
@@ -133,5 +137,116 @@ describe("MindBloom API", () => {
     expect(map.activeDays).toBe(1);
     expect(map.totalMinutes).toBe(100);
     expect(map.days[map.days.length - 1].level).toBe(4);
+  });
+
+  test("PUT /api/user/password requires current password", async () => {
+    const token = jwt.sign({ id: "507f1f77bcf86cd799439011" }, process.env.JWT_SECRET);
+    const res = await request(app)
+      .put("/api/user/password")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ newPassword: "newpassword123" });
+    expect(res.status).toBe(400);
+    expect(res.body.message).toMatch(/Current password/i);
+  });
+
+  test("PUT /api/user/password blocks demo account", async () => {
+    const token = jwt.sign({ id: "507f1f77bcf86cd799439011" }, process.env.JWT_SECRET);
+    jest.spyOn(User, "findById").mockResolvedValue({
+      _id: "507f1f77bcf86cd799439011",
+      email: "demo@mindbloom.app",
+      password: "hashed",
+    });
+    const res = await request(app)
+      .put("/api/user/password")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ currentPassword: "old", newPassword: "newpassword123" });
+    expect(res.status).toBe(403);
+    expect(res.body.message).toMatch(/demo/i);
+  });
+
+  test("DELETE /api/user/account requires current password", async () => {
+    const token = jwt.sign({ id: "507f1f77bcf86cd799439011" }, process.env.JWT_SECRET);
+    const res = await request(app)
+      .delete("/api/user/account")
+      .set("Authorization", `Bearer ${token}`)
+      .send({});
+    expect(res.status).toBe(400);
+    expect(res.body.message).toMatch(/Current password/i);
+  });
+
+  test("DELETE /api/user/account blocks demo account", async () => {
+    const token = jwt.sign({ id: "507f1f77bcf86cd799439011" }, process.env.JWT_SECRET);
+    jest.spyOn(User, "findById").mockResolvedValue({
+      _id: "507f1f77bcf86cd799439011",
+      email: "demo@mindbloom.app",
+      password: "hashed",
+    });
+    const res = await request(app)
+      .delete("/api/user/account")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ currentPassword: "Demo1234!" });
+    expect(res.status).toBe(403);
+    expect(res.body.message).toMatch(/demo/i);
+  });
+
+  test("DELETE /api/user/account removes user and all owned records", async () => {
+    const userId = "507f1f77bcf86cd799439012";
+    const token = jwt.sign({ id: userId }, process.env.JWT_SECRET);
+    const hash = await bcrypt.hash("secret123", 4);
+
+    jest.spyOn(User, "findById").mockResolvedValue({
+      _id: userId,
+      email: "alice@example.com",
+      password: hash,
+    });
+    const delSessions = jest.spyOn(FocusSession, "deleteMany").mockResolvedValue({});
+    const delMoods = jest.spyOn(Mood, "deleteMany").mockResolvedValue({});
+    const delGoals = jest.spyOn(Goal, "deleteMany").mockResolvedValue({});
+    const delTasks = jest.spyOn(StudyTask, "deleteMany").mockResolvedValue({});
+    const delUser = jest.spyOn(User, "findByIdAndDelete").mockResolvedValue({});
+
+    const res = await request(app)
+      .delete("/api/user/account")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ currentPassword: "secret123" });
+
+    expect(res.status).toBe(200);
+    expect(delSessions).toHaveBeenCalledWith({ user: userId });
+    expect(delMoods).toHaveBeenCalledWith({ user: userId });
+    expect(delGoals).toHaveBeenCalledWith({ user: userId });
+    expect(delTasks).toHaveBeenCalledWith({ user: userId });
+    expect(delUser).toHaveBeenCalledWith(userId);
+  });
+
+  test("GET /api/user/export includes all collections and excludes password hash", async () => {
+    const userId = "507f1f77bcf86cd799439012";
+    const token = jwt.sign({ id: userId }, process.env.JWT_SECRET);
+
+    jest.spyOn(User, "findById").mockReturnValue({
+      select: jest.fn().mockReturnValue({
+        lean: jest.fn().mockResolvedValue({
+          _id: userId,
+          name: "Alice",
+          email: "alice@example.com",
+          password: "SHOULD_NOT_BE_EXPORTED",
+          preferences: { focusReminder: true, moodReminder: false },
+        }),
+      }),
+    });
+    jest.spyOn(FocusSession, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([{ duration: 25 }]) });
+    jest.spyOn(Mood, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([{ mood: "Happy" }]) });
+    jest.spyOn(Goal, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([{ name: "Study", target: 5 }]) });
+    jest.spyOn(StudyTask, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([{ title: "Read" }]) });
+
+    const res = await request(app)
+      .get("/api/user/export?format=json")
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.password).toBeUndefined();
+    expect(res.body.focusSessions).toHaveLength(1);
+    expect(res.body.moods).toHaveLength(1);
+    expect(res.body.goals).toHaveLength(1);
+    expect(res.body.studyTasks).toHaveLength(1);
   });
 });

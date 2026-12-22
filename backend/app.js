@@ -9,6 +9,7 @@ const goalRoutes = require("./routes/goalRoutes");
 const statsRoutes = require("./routes/statsRoutes");
 const authRoutes = require("./routes/authRoutes");
 const insightsRoutes = require("./routes/insightsRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -68,6 +69,7 @@ app.use("/api/focus", focusRoutes);
 app.use("/api/goals", goalRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/insights", insightsRoutes);
+app.use("/api/user", userRoutes);
 
 // Handle CORS / unexpected errors cleanly
 app.use((err, req, res, next) => {
