@@ -49,7 +49,7 @@ async function seed() {
   const tasks = await StudyTask.insertMany([
     { user: user._id, title: "Review Calculus derivatives", subject: "Math", completed: true },
     { user: user._id, title: "Implement JWT auth middleware", subject: "CS", completed: true },
-    { user: user._id, title: "Read Chapter 4 — Cognitive Load", subject: "Psychology", completed: false },
+    { user: user._id, title: "Read Chapter 4: Cognitive Load", subject: "Psychology", completed: false },
     { user: user._id, title: "Practice React hooks exercises", subject: "CS", completed: false },
   ]);
 
@@ -92,7 +92,7 @@ async function seed() {
           ? "Solid evening deep-work flow"
           : mood === "Calm"
           ? "Steady progress with ambient rain"
-          : "Busy day — kept sprints short",
+          : "Busy day, kept sprints short",
       date: baseDate,
     });
 

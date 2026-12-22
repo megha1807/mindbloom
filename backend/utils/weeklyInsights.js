@@ -247,16 +247,16 @@ const buildWeeklyInsights = (
     "Log a few more days to unlock mood-to-focus insights.";
 
   if (activeDays >= 3 && topMoodForFocus && totalFocusMinutes > 0) {
-    recommendation = `Based on ${activeDays} active day(s), you tend to focus around ${topMoodForFocus.avgFocusMinutes} min/day on ${topMoodForFocus.mood} days — ${
+    recommendation = `Based on ${activeDays} active day(s), you tend to focus around ${topMoodForFocus.avgFocusMinutes} min/day on ${topMoodForFocus.mood} days. ${
       topMoodForFocus.mood === "Stressed" || topMoodForFocus.mood === "Sad"
-        ? "try pairing tougher days with the 4-7-8 breathing guide and shorter 15-min sprints."
-        : "consider leaning into the routines that help you reach this state."
+        ? "Try pairing tougher days with the 4-7-8 breathing guide and shorter 15-min sprints."
+        : "Consider leaning into the routines that help you reach this state."
     }`;
   } else if (activeDays > 0 && activeDays < 3) {
-    recommendation = `You have ${activeDays} active day(s) logged so far — log a few more days to unlock personalized mood-to-focus insights.`;
+    recommendation = `You have ${activeDays} active day(s) logged so far. Log a few more days to unlock personalized mood-to-focus insights.`;
   } else if (allMoodScores.length > 0) {
     recommendation =
-      "You tracked your mood this week — log a few focus sessions across 3+ days to unlock insights.";
+      "You tracked your mood this week. Log a few focus sessions across 3+ days to unlock insights.";
   }
 
   return {

@@ -73,7 +73,7 @@ function FocusTimer() {
         if (res.data?.unlocked && res.data?.bestSessionLength) {
           const rec = Math.min(120, Math.max(5, parseInt(res.data.bestSessionLength.minutes, 10) || 25));
           setSuggestedNote(
-            `Suggested: ${rec} min (based on ${res.data.totalAnalyzed} sessions — you tend to focus most in the ${res.data.bestTimeOfDay.window})`
+            `Suggested: ${rec} min (based on ${res.data.totalAnalyzed} sessions, strongest in ${res.data.bestTimeOfDay.window})`
           );
           if (!hasValidParam) {
             setWorkMinutes(rec);

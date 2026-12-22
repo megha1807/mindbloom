@@ -107,7 +107,7 @@ function Dashboard() {
               <span className="insight-value">
                 {insights.summary.avgMoodScore !== null
                   ? `${insights.summary.avgMoodScore} / 4`
-                  : "—"}
+                  : "-"}
               </span>
               <span className="insight-sub">
                 Happy 4 · Calm 3 · Stressed 2 · Sad 1
@@ -119,7 +119,7 @@ function Dashboard() {
               <span className="insight-value">
                 {insights.summary.bestDay
                   ? insights.summary.bestDay.label
-                  : "—"}
+                  : "-"}
               </span>
               <span className="insight-sub">
                 {insights.summary.bestDay
