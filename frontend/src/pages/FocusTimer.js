@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { FiClock } from "react-icons/fi";
 import axios from "../api";
 import "./FocusTimer.css";
@@ -12,7 +13,20 @@ const SOUNDSCAPES = [
 ];
 
 function FocusTimer() {
-  const WORK_TIME = 25 * 60;
+  const [searchParams] = useSearchParams();
+  const rawMinutes = searchParams.get("minutes");
+  const parsedMinutes = rawMinutes !== null ? parseInt(rawMinutes, 10) : NaN;
+  const hasValidParam =
+    rawMinutes !== null &&
+    /^\d+$/.test(rawMinutes.trim()) &&
+    Number.isInteger(parsedMinutes) &&
+    parsedMinutes >= 5 &&
+    parsedMinutes <= 120;
+  const initialWorkMinutes = hasValidParam ? parsedMinutes : 25;
+
+  const [workMinutes, setWorkMinutes] = useState(initialWorkMinutes);
+  const [suggestedNote, setSuggestedNote] = useState("");
+  const WORK_TIME = workMinutes * 60;
   const SHORT_BREAK = 5 * 60;
   const LONG_BREAK = 15 * 60;
 
@@ -49,6 +63,43 @@ function FocusTimer() {
     };
     if (token) fetchTasks();
   }, [token]);
+
+  // Fetch smart recommendation from user's history
+  useEffect(() => {
+    const fetchSuggestion = async () => {
+      try {
+        const tzOffset = new Date().getTimezoneOffset();
+        const res = await axios.get(`/insights/smart?tzOffset=${tzOffset}`);
+        if (res.data?.unlocked && res.data?.bestSessionLength) {
+          const rec = Math.min(120, Math.max(5, parseInt(res.data.bestSessionLength.minutes, 10) || 25));
+          setSuggestedNote(
+            `Suggested: ${rec} min (based on ${res.data.totalAnalyzed} sessions — you tend to focus most in the ${res.data.bestTimeOfDay.window})`
+          );
+          if (!hasValidParam) {
+            setWorkMinutes(rec);
+            setTimeLeft((prev) => (prev === 25 * 60 ? rec * 60 : prev));
+          }
+        }
+      } catch {
+        // Non-critical recommendation; ignore silently
+      }
+    };
+    if (token) fetchSuggestion();
+  }, [token, hasValidParam]);
+
+  // Spacebar shortcut to start/pause timer
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        setIsRunning((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   // Ambient sound play/pause logic
   useEffect(() => {
@@ -155,8 +206,8 @@ function FocusTimer() {
         const newSessionCount = sessions + 1;
         setSessions(newSessionCount);
 
-        // Save work session
-        saveSession("work", 25);
+        // Save work session using the active work duration
+        saveSession("work", workMinutes);
 
         if (newSessionCount % 4 === 0) {
           setMode("long");
@@ -208,6 +259,9 @@ function FocusTimer() {
           <FiClock aria-hidden="true" /> Focus Timer
         </h2>
         <p className="timer-sub">Gently drift into deep work sessions</p>
+        {suggestedNote && (
+          <p className="timer-suggestion">{suggestedNote}</p>
+        )}
 
         {/* Mode Buttons */}
         <div className="mode-buttons">
@@ -329,6 +383,7 @@ function FocusTimer() {
 
         <div className="session-count">
           Completed Sessions Today: <span>{sessions}</span>
+          <p className="timer-hint">Tip: press Space to start or pause</p>
         </div>
       </div>
     </div>

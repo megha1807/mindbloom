@@ -199,4 +199,6 @@ All protected endpoints verify the JWT and scope reads, updates, and deletes to 
 
 Built by Megha ([@megha1807](https://github.com/megha1807)).
 
+> Note: MindBloom is a student productivity and wellness tool, not medical advice.
+
 If you find this project useful, a star on the repo is always appreciated.

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { FiSun, FiClock, FiArrowRight } from "react-icons/fi";
 import axios from "../api";
 import {
   LineChart,
@@ -17,11 +19,13 @@ import "./Dashboard.css";
 function Dashboard() {
   const [data, setData] = useState([]);
   const [insights, setInsights] = useState(null);
+  const [heatmap, setHeatmap] = useState(null);
   const [loadingInsights, setLoadingInsights] = useState(true);
 
   useEffect(() => {
     fetchAnalytics();
     fetchWeeklyInsights();
+    fetchHeatmap();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -49,13 +53,24 @@ function Dashboard() {
   const fetchWeeklyInsights = async () => {
     try {
       setLoadingInsights(true);
-      const res = await axios.get("/insights/weekly");
+      const tzOffset = new Date().getTimezoneOffset();
+      const res = await axios.get(`/insights/weekly?tzOffset=${tzOffset}`);
       setInsights(res.data);
     } catch (err) {
       console.error("Error fetching weekly insights", err);
       handleAuthError(err);
     } finally {
       setLoadingInsights(false);
+    }
+  };
+
+  const fetchHeatmap = async () => {
+    try {
+      const tzOffset = new Date().getTimezoneOffset();
+      const res = await axios.get(`/insights/heatmap?weeks=12&tzOffset=${tzOffset}`);
+      setHeatmap(res.data);
+    } catch (err) {
+      console.error("Error fetching focus heatmap", err);
     }
   };
 
@@ -66,6 +81,8 @@ function Dashboard() {
     boxShadow: "0 8px 24px rgba(36, 54, 44, 0.1)",
     color: "#24362c",
   };
+
+  const smart = insights?.smartInsights;
 
   return (
     <div className="dashboard-container">
@@ -116,6 +133,50 @@ function Dashboard() {
             <span className="insight-badge">Weekly Insight</span>
             <p>{insights.summary.recommendation}</p>
           </div>
+
+          {smart && (
+            <div className="smart-insights-card glass-panel">
+              <div className="smart-insights-head">
+                <div>
+                  <span className="smart-pill">Smart Study Recommendations</span>
+                  <h3>Personal focus pattern</h3>
+                  <p className="smart-sub">{smart.suggestion}</p>
+                </div>
+                {smart.unlocked && smart.bestSessionLength && (
+                  <Link
+                    to={`/focus?minutes=${smart.bestSessionLength.minutes}`}
+                    className="btn btn-primary"
+                  >
+                    Use {smart.bestSessionLength.minutes} min on Timer{" "}
+                    <FiArrowRight aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+
+              {smart.unlocked && (
+                <div className="smart-metrics-row">
+                  <div className="smart-metric">
+                    <span className="smart-metric-icon" aria-hidden="true">
+                      <FiSun />
+                    </span>
+                    <div>
+                      <span className="smart-metric-label">Best time of day</span>
+                      <strong>{smart.bestTimeOfDay.window}</strong>
+                    </div>
+                  </div>
+                  <div className="smart-metric">
+                    <span className="smart-metric-icon" aria-hidden="true">
+                      <FiClock />
+                    </span>
+                    <div>
+                      <span className="smart-metric-label">Best session length</span>
+                      <strong>{smart.bestSessionLength.minutes} minutes</strong>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="insights-charts-grid">
             <div className="chart-card glass-panel">
@@ -225,6 +286,41 @@ function Dashboard() {
         </>
       )}
 
+      {heatmap && (
+        <div className="chart-card heatmap-card glass-panel">
+          <div className="heatmap-header">
+            <div>
+              <h3>12-Week Focus Heatmap</h3>
+              <p className="heatmap-sub">
+                {heatmap.totalMinutes} focused minutes across{" "}
+                {heatmap.activeDays} active day(s)
+              </p>
+            </div>
+            <div className="heatmap-legend" aria-hidden="true">
+              <span>Less</span>
+              <span className="hm-cell level-0" />
+              <span className="hm-cell level-1" />
+              <span className="hm-cell level-2" />
+              <span className="hm-cell level-3" />
+              <span className="hm-cell level-4" />
+              <span>More</span>
+            </div>
+          </div>
+
+          <div className="heatmap-scroll">
+            <div className="heatmap-grid" role="img" aria-label="12-week focus heatmap">
+              {heatmap.days.map((day) => (
+                <div
+                  key={day.date}
+                  className={`hm-cell level-${day.level}`}
+                  title={`${day.date}: ${day.minutes} min (${day.sessions} session${day.sessions === 1 ? "" : "s"})`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="chart-card glass-panel">
         <h3>Daily Focus Sessions</h3>
 
@@ -264,6 +360,10 @@ function Dashboard() {
           </LineChart>
         </ResponsiveContainer>
       </div>
+
+      <p className="wellness-disclaimer">
+        MindBloom is a student productivity and wellness tool, not medical advice.
+      </p>
     </div>
   );
 }

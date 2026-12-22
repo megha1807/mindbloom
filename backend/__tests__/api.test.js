@@ -7,7 +7,11 @@ process.env.CLIENT_URL = "https://mindbloom.example.com";
 const app = require("../app");
 const FocusSession = require("../models/FocusSession");
 const Mood = require("../models/Mood");
-const { buildWeeklyInsights } = require("../utils/weeklyInsights");
+const {
+  buildWeeklyInsights,
+  computeSmartInsights,
+  buildFocusHeatmap,
+} = require("../utils/weeklyInsights");
 
 describe("MindBloom API", () => {
   afterEach(() => {
@@ -95,5 +99,39 @@ describe("MindBloom API", () => {
     expect(report.summary.totalFocusMinutes).toBe(0);
     expect(report.summary.avgMoodScore).toBeNull();
     expect(report.byMood).toEqual([]);
+  });
+
+  test("computeSmartInsights unlocks at 8+ sessions and respects timezone offset", () => {
+    const locked = computeSmartInsights([
+      { type: "work", duration: 25, completedAt: "2026-12-21T09:00:00Z" },
+    ]);
+    expect(locked.unlocked).toBe(false);
+    expect(locked.minRequired).toBe(8);
+
+    // 8 sessions at 15:30 UTC -> 21:00 IST (tzOffset = -330) -> Night bucket
+    const sessions = Array.from({ length: 8 }, (_, i) => ({
+      type: "work",
+      duration: 45,
+      completedAt: `2026-12-${String(14 + i).padStart(2, "0")}T15:30:00Z`,
+    }));
+    const unlocked = computeSmartInsights(sessions, -330);
+    expect(unlocked.unlocked).toBe(true);
+    expect(unlocked.totalAnalyzed).toBe(8);
+    expect(unlocked.bestTimeOfDay.window).toBe("Night");
+    expect(unlocked.bestSessionLength.minutes).toBe(45);
+    expect(unlocked.suggestion).toMatch(/Based on 8 sessions/);
+  });
+
+  test("buildFocusHeatmap returns 84 days with scaled levels", () => {
+    const now = new Date("2026-12-21T12:00:00Z");
+    const map = buildFocusHeatmap(
+      [{ type: "work", duration: 100, completedAt: now }],
+      12,
+      now
+    );
+    expect(map.days).toHaveLength(84);
+    expect(map.activeDays).toBe(1);
+    expect(map.totalMinutes).toBe(100);
+    expect(map.days[map.days.length - 1].level).toBe(4);
   });
 });
