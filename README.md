@@ -195,12 +195,6 @@ All protected endpoints verify the JWT and scope reads, updates, and deletes to 
 3. **Frontend (Vercel):** import the repo with root directory `frontend` and set `REACT_APP_API_URL` to your Render URL plus `/api`. A rewrite rule in `vercel.json` keeps client-side routes working on refresh.
 4. **Connect them:** set `CLIENT_URL` on Render to the final frontend origin and redeploy.
 
-## Ideas for the future
-
-- Email or browser reminders for study sessions and mood check-ins
-- Exportable weekly reports
-- Shared study rooms for group focus sessions
-
 ## Author
 
 Built by Megha ([@megha1807](https://github.com/megha1807)).
